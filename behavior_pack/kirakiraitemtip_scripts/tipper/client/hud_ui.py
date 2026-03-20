@@ -95,12 +95,14 @@ class ItemTipCtrl(object):
             "ItemGettedHudUI.item_getted_tip_bar", "tip_bar_%d" % self.id
         )
         self.e["item_renderer"].asItemRenderer().SetUiItem(self.item)
-        self.e["item_label"].asLabel().SetText(
-            "%s§r x %d" % (GetItemHoverName(self.item.id), self.item.count)
-        )
-        self.e["bar_img"].asImage().SetSpriteColor(
+        self.alpha_panel = self.e["alpha_available_panel"]
+        self.alpha_panel["bar_img"].asImage().SetSpriteColor(
             get_quality_color(get_quality(self.item.id))
         )
+        self.alpha_panel["item_label"].asLabel().SetText(
+            "%s§r x %d" % (GetItemHoverName(self.item.id), self.item.count)
+        )
+        self.alpha_panel["item_label/new_item_tip"].SetVisible(item_tip.is_new)
         self.e.SetPos((0, y))
         self.x = 0
         self.y = y
@@ -114,7 +116,7 @@ class ItemTipCtrl(object):
         if self.intro_timer < IMTRO_TIME * CTPS:
             self.intro_timer += 1
             self.alpha += 1.0 / IMTRO_TIME / CTPS
-            self.e.SetAlpha(self.alpha)
+            self.alpha_panel.SetAlpha(self.alpha)
         if self.y < PANEL_Y_SIZE and self.intro_timer >= IMTRO_TIME:
             self.fade_timer += 1
         if self.fade_timer > DISAPPEAR_TIME * CTPS:
@@ -123,7 +125,7 @@ class ItemTipCtrl(object):
             # self.x += self._xsub_speed
             # self.e.SetPos((self.x, self.y))
             self.alpha -= float(FADE_TIME) / CTPS
-            self.e.SetAlpha(self.alpha)
+            self.alpha_panel.SetAlpha(self.alpha)
 
     def move_up(self, y):
         # type: (int) -> None
