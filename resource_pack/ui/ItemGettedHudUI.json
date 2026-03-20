@@ -1,0 +1,112 @@
+{
+    "item_getted_tip_bar": {
+        "type": "panel",
+        "anchor_from": "left_middle",
+        "anchor_to": "left_middle",
+        "size": [
+            100.0,
+            12.0
+        ],
+        "layer": 1,
+        "propagate_alpha": true,
+        "controls": [
+            {
+                "bg": {
+                    "type": "image",
+                    "anchor_from": "left_middle",
+                    "anchor_to": "left_middle",
+                    "layer": 1,
+                    "nineslice_size": [
+                        3.0,
+                        3.0,
+                        3.0,
+                        3.0
+                    ],
+                    "texture": "textures/ui/item_tip_bg"
+                }
+            },
+            {
+                "item_label": {
+                    "type": "label",
+                    "anchor_from": "left_middle",
+                    "anchor_to": "left_middle",
+                    "offset": [
+                        20.0,
+                        0.0
+                    ],
+                    "size": [
+                        "100%+-20px",
+                        "default"
+                    ],
+                    "layer": 2,
+                    "font_scale_factor": 0.8,
+                    "font_type": "default",
+                    "text": "物品"
+                }
+            },
+            {
+                "bar_img": {
+                    "type": "image",
+                    "anchor_from": "left_middle",
+                    "anchor_to": "left_middle",
+                    "offset": [
+                        16.0,
+                        0.0
+                    ],
+                    "size": [
+                        1.0,
+                        "100%+-1px"
+                    ],
+                    "layer": 3,
+                    "nineslice_size": [
+                        1.0,
+                        1.0,
+                        1.0,
+                        1.0
+                    ],
+                    "texture": "textures/ui/white"
+                }
+            },
+            {
+                "item_renderer": {
+                    "type": "custom",
+                    "renderer": "inventory_item_renderer",
+                    "anchor_from": "left_middle",
+                    "anchor_to": "left_middle",
+                    "offset": [
+                        4.0,
+                        0.0
+                    ],
+                    "size": [
+                        "100%y+0px",
+                        "100%+-2px"
+                    ],
+                    "layer": 4,
+                    "property_bag": {
+                        "#item_id_aux": 131072
+                    }
+                }
+            }
+        ]
+    },
+    "main": {
+        "type": "screen",
+        "controls": [
+            {
+                "tips_panel": {
+                    "type": "panel",
+                    "anchor_from": "left_middle",
+                    "anchor_to": "left_middle",
+                    "size": [
+                        100,
+                        96.0
+                    ],
+                    "layer": 1,
+                    "propagate_alpha": true,
+                    "clips_children": true
+                }
+            }
+        ]
+    },
+    "namespace": "ItemGettedHudUI"
+}
