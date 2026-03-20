@@ -1,9 +1,9 @@
 # coding=utf-8
 from collections import deque
-from skybluedropper_scripts.tooldelta.define import Item
-from skybluedropper_scripts.tooldelta.events.client import UiInitFinishedEvent
-from skybluedropper_scripts.tooldelta.api.client import GetItemHoverName
-from skybluedropper_scripts.tooldelta.ui import (
+from kirakiraitemtip_scripts.tooldelta.define import Item
+from kirakiraitemtip_scripts.tooldelta.events.client import UiInitFinishedEvent
+from kirakiraitemtip_scripts.tooldelta.api.client import GetItemHoverName
+from kirakiraitemtip_scripts.tooldelta.ui import (
     ToolDeltaScreen,
     UBaseCtrl,
     RegistToolDeltaScreen,
@@ -17,7 +17,9 @@ CTRL_X_SIZE = 100
 CTRL_Y_SIZE = 12
 PANEL_Y_SIZE = 96
 
+IMTRO_TIME = 0.3
 DISAPPEAR_TIME = 4
+FADE_TIME = 0.5
 
 EXISTS = 0
 DISAPPEARED = 1
@@ -102,20 +104,25 @@ class ItemTipCtrl(object):
         self.e.SetPos((0, y))
         self.x = 0
         self.y = y
-        self.timer = 0
+        self.intro_timer = 0
+        self.fade_timer = 0
         self._xsub_add = 0
         self._xsub_speed = 0
-        self.alpha = 1
+        self.alpha = 0
 
     def tick(self):
-        if self.y < PANEL_Y_SIZE:
-            self.timer += 1
-        if self.timer > DISAPPEAR_TIME * CTPS:
+        if self.intro_timer < IMTRO_TIME * CTPS:
+            self.intro_timer += 1
+            self.alpha += 1.0 / IMTRO_TIME / CTPS
+            self.e.SetAlpha(self.alpha)
+        if self.y < PANEL_Y_SIZE and self.intro_timer >= IMTRO_TIME:
+            self.fade_timer += 1
+        if self.fade_timer > DISAPPEAR_TIME * CTPS:
             # self._xsub_add -= 0.02
             # self._xsub_speed += self._xsub_add
             # self.x += self._xsub_speed
             # self.e.SetPos((self.x, self.y))
-            self.alpha -= 0.04
+            self.alpha -= float(FADE_TIME) / CTPS
             self.e.SetAlpha(self.alpha)
 
     def move_up(self, y):

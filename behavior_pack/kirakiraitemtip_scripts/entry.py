@@ -1,4 +1,4 @@
-from . import dropper
+from . import tipper
 
 
 def entry():

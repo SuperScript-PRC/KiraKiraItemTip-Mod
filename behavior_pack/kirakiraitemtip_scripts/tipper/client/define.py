@@ -1,6 +1,6 @@
 # coding=utf-8
 from collections import deque
-from skybluedropper_scripts.tooldelta.define import Item
+from kirakiraitemtip_scripts.tooldelta.define import Item
 
 item_tip_disp_queue = deque()  # type: deque[ItemTip]
 item_tip_counter = 0

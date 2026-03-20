@@ -1,5 +1,5 @@
 # coding=utf-8
-from skybluedropper_scripts.tooldelta.events.client import ActorAcquiredItemClientEvent
+from kirakiraitemtip_scripts.tooldelta.events.client import ActorAcquiredItemClientEvent
 from .define import add_item_tip
 
 

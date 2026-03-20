@@ -5,8 +5,8 @@ from . import entry
 
 
 @RegisterMod()
-class GenshinItemGettedTip(ToolDeltaMod):
-    name = "GenshinItemGettedTip"
+class KiraKiraItemTip(ToolDeltaMod):
+    name = "KiraKiraItemTip"
     version = (1, 0, 0)
 
 
